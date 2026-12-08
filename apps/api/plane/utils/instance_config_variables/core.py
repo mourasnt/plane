@@ -232,6 +232,14 @@ llm_config_variables = [
         "category": "AI",
         "is_encrypted": False,
     },
+    # Empty means the provider's default endpoint; set it for self-hosted NVIDIA NIM,
+    # an internal gateway, or any other OpenAI-compatible API.
+    {
+        "key": "LLM_BASE_URL",
+        "value": os.environ.get("LLM_BASE_URL", ""),
+        "category": "AI",
+        "is_encrypted": False,
+    },
     # Deprecated, use LLM_MODEL
     {
         "key": "GPT_ENGINE",
