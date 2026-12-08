@@ -37,6 +37,11 @@ RUN corepack enable pnpm
 
 # Copy full directory structure before fetch to ensure all package.json files are available
 COPY --from=builder /app/out/full/ .
+# `packages/i18n/locales` is a git symlink to `src/locales`. Windows checkouts with
+# core.symlinks=false materialize it as a plain file, which makes the i18n resource
+# glob match nothing and every t() render its key. Recreate the link in the image so
+# builds do not depend on the host's symlink support.
+RUN rm -rf packages/i18n/locales && ln -s src/locales packages/i18n/locales
 COPY turbo.json turbo.json
 
 # Fetch dependencies to cache store, then install offline with dev deps
